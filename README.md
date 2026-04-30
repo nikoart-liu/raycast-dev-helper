@@ -48,7 +48,7 @@
 ### 开发模式
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/nikoart-liu/raycast-dev-helper.git
 cd raycast-dev-helper
 npm install --registry https://registry.npmjs.org
 npm run dev
