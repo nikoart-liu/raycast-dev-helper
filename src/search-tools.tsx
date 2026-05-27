@@ -22,6 +22,12 @@ import CronParser from './tools/cron-parser';
 import Sm3Hash from './tools/sm3-hash';
 import Sm4Encrypt from './tools/sm4-encrypt';
 import Sm2Encrypt from './tools/sm2-encrypt';
+import PasswordGenerator from './tools/password-generator';
+import UrlParser from './tools/url-parser';
+import TextLines from './tools/text-lines';
+import DiffCompare from './tools/diff-compare';
+import MarkdownPreview from './tools/markdown-preview';
+import UnicodeLookup from './tools/unicode-lookup';
 
 type ToolComponent = React.ComponentType<{ input?: string }>;
 
@@ -45,6 +51,12 @@ const ToolComponents: Record<string, ToolComponent> = {
   'sm3-hash': Sm3Hash,
   'sm4-encrypt': Sm4Encrypt,
   'sm2-encrypt': Sm2Encrypt,
+  'password-generator': PasswordGenerator,
+  'url-parser': UrlParser,
+  'text-lines': TextLines,
+  'diff-compare': DiffCompare,
+  'markdown-preview': MarkdownPreview,
+  'unicode-lookup': UnicodeLookup,
 };
 
 export default function Command() {

@@ -1,6 +1,6 @@
 # Dev Helper
 
-一个面向开发者的 Raycast 扩展，集成了 18+ 种常用开发工具。通过统一的搜索列表启动，配合快捷无界面命令，避免 Raycast 命令面板过于拥挤。
+一个面向开发者的 Raycast 扩展，集成了 25+ 种常用开发工具。通过统一的搜索列表启动，配合快捷无界面命令，避免 Raycast 命令面板过于拥挤。
 
 ## 工具列表
 
@@ -12,6 +12,7 @@
 | **URL 编解码** | URL 编码或解码（encodeURI / encodeURIComponent） |
 | **HTML 实体编解码** | HTML 实体编码或解码（`&lt;` ↔ `<` 等） |
 | **JWT 解码器** | 解码 JWT Token 的 Header 和 Payload，显示过期状态 |
+| **Unicode 字符查询** | 查询 Unicode 码点、HTML 实体、UTF-8/16 编码、Block 浏览 |
 
 ### 加解密 & 哈希
 
@@ -33,6 +34,16 @@
 | **进制转换器** | 二进制、八进制、十进制、十六进制互转 |
 | **文本大小写转换** | 大写、小写、驼峰、蛇形、短横线等 7 种格式 |
 | **颜色转换器** | HEX ↔ RGB ↔ HSL |
+| **文本行处理** | 排序、去重、反转、随机打乱、清理空白、统计 |
+| **Diff 文本对比** | 逐行比较两段文本差异，标注新增/删除行 |
+| **Markdown 预览** | 输入 Markdown 实时渲染预览效果 |
+
+### Web 工具
+
+| 工具 | 说明 |
+|------|------|
+| **URL 解析器** | 解析 URL 的 scheme、host、path、query 参数及域名结构 |
+| **正则表达式测试器** | 测试正则，显示匹配位置和捕获组 |
 
 ### 生成器 & 测试
 
@@ -40,7 +51,7 @@
 |------|------|
 | **UUID 生成器** | UUID v4 生成，支持批量 |
 | **Lorem Ipsum 生成器** | 占位文本（单词、句子、段落） |
-| **正则表达式测试器** | 测试正则，显示匹配位置和捕获组 |
+| **密码生成器** | 安全随机密码，支持长度/字符集/批量 |
 | **Cron 表达式解析** | 解析 Cron 表达式，显示人性化描述 |
 
 ## 安装与使用
@@ -98,8 +109,9 @@ src/
 │   ├── constants.ts              # 常量（HTML 实体、颜色正则等）
 │   ├── input-utils.tsx           # 输入管道（选中文本 → 剪贴板 → 空 Form）
 │   ├── output-utils.tsx          # 输出管道（CopyAction / PasteAction）
-│   └── tool-definitions.ts       # 工具注册表
-├── tools/                        # 18 个工具组件
+│   ├── tool-definitions.ts       # 工具注册表
+│   └── unicode-data.ts           # Unicode Block 定义
+├── tools/                        # 25 个工具组件
 │   ├── timestamp.tsx
 │   ├── json-formatter.tsx
 │   ├── hash-generator.tsx
@@ -111,14 +123,20 @@ src/
 │   ├── sm4-encrypt.tsx
 │   ├── uuid-generator.tsx
 │   ├── url-encode.tsx
+│   ├── url-parser.tsx
 │   ├── jwt-decoder.tsx
 │   ├── html-entities.tsx
 │   ├── number-base.tsx
 │   ├── text-case.tsx
+│   ├── text-lines.tsx
 │   ├── color-converter.tsx
 │   ├── regex-tester.tsx
 │   ├── lorem-generator.tsx
-│   └── cron-parser.tsx
+│   ├── cron-parser.tsx
+│   ├── password-generator.tsx
+│   ├── diff-compare.tsx
+│   ├── markdown-preview.tsx
+│   └── unicode-lookup.tsx
 └── types/
     └── sm-crypto.d.ts            # sm-crypto 类型声明
 ```
